@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>个人名片</title>
+  <title>个人作品集</title>
   <style>
     * {
       margin: 0;
@@ -13,24 +13,39 @@
 
     body {
       min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
       background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-      padding: 20px;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     .card {
       background: rgba(255, 255, 255, 0.95);
       border-radius: 24px;
       padding: 48px 40px;
-      text-align: center;
-      max-width: 420px;
       width: 100%;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
       backdrop-filter: blur(10px);
-      animation: floatIn 0.8s ease-out;
+      animation: floatIn 0.8s ease-out both;
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .about {
+      animation-delay: 0.12s;
+    }
+
+    .works {
+      animation-delay: 0.24s;
     }
 
     @keyframes floatIn {
@@ -62,8 +77,12 @@
 
     h1 {
       font-size: 26px;
-      color: #2d3748;
       margin-bottom: 12px;
+      background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
     }
 
     .bio {
@@ -97,22 +116,170 @@
     .tag:nth-child(3) {
       background: linear-gradient(135deg, #4facfe, #00f2fe);
     }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .about-text {
+      font-size: 15px;
+      color: #4a5568;
+      line-height: 1.9;
+      text-align: left;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .work-card {
+      background: linear-gradient(135deg, #f6f8ff, #fdf2ff);
+      border: 1px solid rgba(102, 126, 234, 0.12);
+      border-radius: 18px;
+      padding: 24px;
+      text-align: left;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 28px rgba(102, 126, 234, 0.2);
+    }
+
+    .work-card h3 {
+      font-size: 17px;
+      color: #2d3748;
+      margin-bottom: 10px;
+    }
+
+    .work-card p {
+      font-size: 14px;
+      color: #718096;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .work-link {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      transition: opacity 0.3s ease;
+    }
+
+    .work-link:hover {
+      opacity: 0.85;
+    }
+
+    .work-card:nth-child(2) .work-link {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      box-shadow: 0 4px 12px rgba(240, 147, 251, 0.3);
+    }
+
+    .work-card:nth-child(3) .work-link {
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+    }
+
+    .footer {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+      padding: 8px 0 0;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 16px 12px;
+      }
+
+      .container {
+        gap: 16px;
+      }
+
+      .card {
+        padding: 32px 22px;
+        border-radius: 20px;
+      }
+
+      .avatar {
+        width: 96px;
+        height: 96px;
+        font-size: 36px;
+        margin-bottom: 18px;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      .works-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div class="avatar">Me</div>
-<h1 style="background: linear-gradient(90deg, #FFD700, #FFA500, #FFD700); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;">你好！我是张三</h1>
-    <p class="bio">
-      正在学习使用 CodeBuddy 和 Git。<br>
-      相信 AI 能让每个人都能轻松创造，<br>
-      这是我的第一张网页名片，很高兴认识你！
-    </p>
-    <div class="skills">
-      <span class="tag">HTML</span>
-      <span class="tag">CSS</span>
-      <span class="tag">AI</span>
-    </div>
+  <div class="container">
+    <header class="card hero">
+      <div class="avatar">Me</div>
+      <h1>你好！我是张三</h1>
+      <p class="bio">
+        正在学习使用 CodeBuddy 和 Git。<br>
+        相信 AI 能让每个人都能轻松创造，<br>
+        这是我的第一张网页名片，很高兴认识你！
+      </p>
+      <div class="skills">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">AI</span>
+      </div>
+    </header>
+
+    <section class="card about">
+      <h2>关于我</h2>
+      <p class="about-text">
+        你好，我是一个正在学习编程和 AI 工具的新手。从零开始接触 HTML、CSS 和各类 AI 辅助工具，虽然还在路上，但每一次动手实践都让我离「把想法变成作品」更近一步。我喜欢把学到的东西立刻做出来，比如这个作品集网站——它完全由原生 HTML 和 CSS 写成。期待在不断学习和尝试中，慢慢积累出更多有意思的作品。
+      </p>
+    </section>
+
+    <section class="card works">
+      <h2>我的作品</h2>
+      <div class="works-grid">
+        <article class="work-card">
+          <h3>个人名片网页</h3>
+          <p>我的第一个网页作品，用 CSS 渐变打造的头像与柔和的卡片布局，记录学习的起点。</p>
+          <a class="work-link" href="#">查看作品 →</a>
+        </article>
+        <article class="work-card">
+          <h3>待完成的小项目</h3>
+          <p>正在构思中的练习项目，计划继续用原生 HTML 与 CSS 实现，完成后会更新到这里。</p>
+          <a class="work-link" href="#">查看作品 →</a>
+        </article>
+        <article class="work-card">
+          <h3>更多作品，敬请期待</h3>
+          <p>这里预留一个位置，用来放上我接下来学习过程中诞生的新作品和新尝试。</p>
+          <a class="work-link" href="#">查看作品 →</a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 张三 · 用原生 HTML 与 CSS 手工打造</p>
+    </footer>
   </div>
 </body>
 </html>
