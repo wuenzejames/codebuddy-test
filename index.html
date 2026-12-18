@@ -194,6 +194,43 @@
       box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
     }
 
+    .contact-text {
+      font-size: 15px;
+      color: #718096;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+      transition: opacity 0.3s ease;
+    }
+
+    .contact-link:hover {
+      opacity: 0.85;
+    }
+
+    .contact-link:nth-child(2) {
+      background: linear-gradient(135deg, #f093fb, #f5576c);
+      box-shadow: 0 4px 12px rgba(240, 147, 251, 0.3);
+    }
+
     .footer {
       text-align: center;
       color: rgba(255, 255, 255, 0.9);
@@ -228,6 +265,11 @@
 
       .works-grid {
         grid-template-columns: 1fr;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: center;
       }
     }
   </style>
@@ -274,6 +316,17 @@
           <p>这里预留一个位置，用来放上我接下来学习过程中诞生的新作品和新尝试。</p>
           <a class="work-link" href="#">查看作品 →</a>
         </article>
+      </div>
+    </section>
+
+    <section class="card contact">
+      <h2>联系我</h2>
+      <p class="contact-text">
+        如果你对我的作品感兴趣，或者想一起交流学习，欢迎通过下面的方式找我。
+      </p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:you@example.com">发邮件给我</a>
+        <a class="contact-link" href="https://github.com/wuenzejames" target="_blank" rel="noopener">我的 GitHub</a>
       </div>
     </section>
 
